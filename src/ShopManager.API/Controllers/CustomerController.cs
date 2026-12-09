@@ -1,4 +1,5 @@
 ﻿using ErrorOr;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ShopManager.Application.Common.Interfaces.Services;
 using ShopManager.Application.DTOs.Customer;
@@ -6,6 +7,7 @@ using System.Net;
 
 namespace ShopManager.API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class CustomerController : BaseController

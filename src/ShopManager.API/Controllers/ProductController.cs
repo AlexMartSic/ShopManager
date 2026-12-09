@@ -1,4 +1,5 @@
 ﻿using ErrorOr;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using ShopManager.Application.Common.Interfaces.Services;
@@ -6,6 +7,7 @@ using ShopManager.Application.DTOs.Product;
 
 namespace ShopManager.API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class ProductController : BaseController

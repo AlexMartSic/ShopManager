@@ -19,13 +19,25 @@ namespace ShopManager.API.Controllers
                 }),
                 ErrorType.Validation => ValidationProblem(new ValidationProblemDetails
                 {
-                    Status = NotFound().StatusCode,
+                    Status = BadRequest().StatusCode,
                     Detail = errors.First().Description,
                     Title = errors.First().Code
                 }),
                 ErrorType.Conflict => Conflict(new ProblemDetails
                 {
-                    Status = NotFound().StatusCode,
+                    Status = Conflict().StatusCode,
+                    Detail = errors.First().Description,
+                    Title = errors.First().Code
+                }),
+                ErrorType.Failure => Conflict(new ProblemDetails
+                {
+                    Status = BadRequest().StatusCode,
+                    Detail = errors.First().Description,
+                    Title = errors.First().Code
+                }),
+                ErrorType.Unauthorized => Unauthorized(new ProblemDetails
+                {
+                    Status = Unauthorized().StatusCode,
                     Detail = errors.First().Description,
                     Title = errors.First().Code
                 }),
